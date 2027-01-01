@@ -1,0 +1,8 @@
+.env
+docs/challenge.pdf
+bin/
+obj/
+node_modules/
+dist/
+.angular/
+*-session.txt
