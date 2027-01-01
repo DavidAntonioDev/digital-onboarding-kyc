@@ -85,3 +85,48 @@ Log of every prompt used to build this project, in chronological order. Prompts 
 ### Prompt 2: Create the prompt log
 
 > Please create a PROMPTS.md file and save the prompts that I used, am using, and will use throughout this session
+
+### Prompt 3: Independent proposal
+
+> Read @ challenge.pdf - kyc - Visual Studio Code   I will build this Mini KYC PoC alone in five days.
+> Independently propose the technology stack, architecture, data persistence approach, OCR integration, processing flow, error handling, security, deployment, and development workflow.
+> All mandatory requirements must be met. Prioritize accurate document extraction, simplicity, completion within five days, and zero cost.
+> For each significant decision, provide:
+>
+> * Your proposed approach.
+> * The main reason.
+> * What you give up.
+> * The best alternative.
+>
+> Keep each decision extremely concise, using no more than four short bullet points. Avoid redundant explanations, theoretical background, overengineering, and unnecessary features.
+> I have already documented my own decisions in docs/decisions.md. Do not read that file yet. I want your independent proposal first.
+> Do not write code, do not create or modify any file. Give your answers in this chat and the remember them.
+
+### Prompt 4: Compare decisions
+
+> Now read @docs/decisions.md and compare my decisions with your independent proposal, one by one.
+>
+> * If we agree, explain why in one sentence.
+> * If we disagree, recommend the better approach and justify it in no more than two sentences.
+> * If you missed a decision, evaluate it briefly.
+> * If there is insufficient evidence, state what needs to be verified.
+>
+> Do not invent problems or favor either proposal without technical justification. Revise your original position only if the evidence warrants it.
+> Present the entire comparison in a concise table: decision, my proposal, your proposal, recommendation, and reason. Avoid additional explanations outside the table.
+> I will make the final decisions. Do not modify any files or begin implementation.
+
+### Prompt 5: Record the accepted decisions
+
+> I agree with all your recommendations from the previous comparison.
+>
+> Update @docs/decisions.md  accordingly, preserving the existing structure and documenting your recommendations in the "Advice received" section of each decision.
+>
+> Mark all final decisions as "accepted". Keep the explanations concise and technically justified.
+>
+> Modify only decisions.md. Do not begin implementation or modify source code.
+
+### Prompt 6: Update the prompt log
+
+Reply to the question "Should I add your last three prompts to PROMPTS.md?"
+
+> Add them
