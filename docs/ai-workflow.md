@@ -1,0 +1,7 @@
+# How I used AI
+
+I decide first, Claude Code drafts, and I review every change before I commit it.
+
+| Topic | What I decided first | What Claude drafted | What I changed or rejected, and why | Commits |
+| --- | --- | --- | --- | --- |
+| Decisions | My own decisions, written before Claude read them | An independent proposal, and a comparison one by one | I kept Angular, .NET and two projects, although Claude first proposed other options. I changed a shared password to rate limiting only (D14) and added the two-table model (D15) | 2649891, 85366b2, 78d3b66 |
