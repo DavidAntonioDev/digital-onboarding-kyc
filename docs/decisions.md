@@ -275,9 +275,9 @@
 
 **My reason:** The same person can submit a document more than once, so the relationship is real. Two tables avoid repeating the email and meet the relational design requirement.
 
-**What I give up:** Reading a full record needs a join. I also have no history of failed attempts, because I only store successful extractions.
+**What I give up:** Reading a full record needs a join. I also have no history of failed attempts, because I only store successful extractions. The database does not enforce one identity per customer: the same email can have records with different document numbers, and the same document number can appear under different emails.
 
-**I would change it if:** the bank needed to audit failed attempts, or one onboarding needed several documents.
+**I would change it if:** the bank needed to audit failed attempts, or one onboarding needed several documents. I would also change it if the system verified who owns the document. I would then store the document number in `customers` with a unique constraint. The number alone would be enough, because this PoC only reads Peruvian DNIs.
 
 **Advice received:** Claude recommended this model because my decisions did not cover it. The relational design is scored, and the data model is due on Day 2.
 
