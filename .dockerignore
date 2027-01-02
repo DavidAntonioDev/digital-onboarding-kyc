@@ -1,0 +1,12 @@
+# Secrets and files that the image does not need
+**/.env
+**/.env.*
+.git
+docs
+
+# Created again inside the image
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.angular
