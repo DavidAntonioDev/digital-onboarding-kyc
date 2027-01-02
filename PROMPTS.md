@@ -414,3 +414,71 @@ Reply to the question "Keep the two "implemented by" arrows solid, now that dott
 ### Prompt 22: Update the prompt log
 
 > update prompts md
+
+## Session 5
+
+> Create various identity documents, based on the Peruvian national ID (DNI), to cover different use cases. The folder must be called test-cards.
+
+## Session 6
+
+- **Started:** 2027-01-02
+- **Tool:** Claude Code
+- **Model:** Claude Opus 5.6
+
+### Prompt 24: Project skeleton
+
+> # Goal
+> Create the empty structure of the solution. It must build and answer on /health. No business code yet.
+>
+> # Context
+> - Review the design documentation @docs/ 
+> -  @docs/architecture.md  gives the parts of each project. D1, D2, D3 and D12 in @docs/decisions.md  are final and @docs/sequence.md helps to understand it better.
+> - backend/: solution Kyc with Kyc.Core (class library), Kyc.Api (Web API with controllers) and Kyc.Tests (xUnit). .NET 10.
+> - frontend/: an Angular app named "frontend". In development it sends /api to http://localhost:5000 through a proxy.
+> - In production one container serves the website and the API. Railway sets the port in the PORT variable.
+> - .NET does not read .env by itself, so I need load-env.ps1 in the root to load it into my PowerShell session. A value can be inside double quotes: load it without the quotes.
+>
+> # Constraints
+> - Use the official templates (dotnet new, ng new) and delete their sample code.
+> - Kyc.Core references no project. Kyc.Api and Kyc.Tests reference Kyc.Core.
+> - Angular: plain CSS, no router, no server-side rendering, no nested git repository.
+> - The API always uses port 5000 on my computer.
+> - .env.example: remove ALLOWED_ORIGIN and keep the other names without values.
+> - Do not open .env. Test load-env.ps1 with a temporary file that has fake values, and then delete that file.
+> - No other package.
+>
+> # Output
+> 1. First: the commands you will run and the files you will edit, one line each. Wait for my answer.
+> 2. After I answer: do it, and show the output of the checks below.
+>
+> # Done when
+> - dotnet build backend ends with 0 warnings and 0 errors.
+> - GET http://localhost:5000/health answers "Healthy".
+> - npm run build works in frontend/, and the page shows only "Digital Onboarding".
+
+The plan was approved without changes.
+
+### Prompt 25: Dockerfile
+
+> # Goal
+> Add a Dockerfile and a .dockerignore in the root, to run the website and the API in one container.
+>
+> # Context
+> - D12 and D17 in @docs/decisions.md. Railway builds this Dockerfile.
+> - The API serves the built Angular files from wwwroot.
+>
+> # Constraints
+> - Multi-stage: the final image has neither Node nor the .NET SDK.
+> - Official images only. Run as a user that is not root.
+> - .env, .git, docs, bin, obj, node_modules and dist never enter the image.
+> - I do not have Docker on this computer. Do not say that you tested the build.
+>
+> # Output
+> Both files, and one sentence for each stage that says why it exists.
+>
+> # Done when
+> Every path in the Dockerfile exists in this repository or is created by an earlier stage. Show me how you checked it.
+
+### Prompt 26: Update the prompt log
+
+> Add the session to prompts.md
