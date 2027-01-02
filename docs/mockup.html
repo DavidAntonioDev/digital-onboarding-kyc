@@ -42,10 +42,12 @@
     grid-row: 2;
     justify-self: center;
     display: flex;
-    margin: 8px 0 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 8px 12px 12px;
     padding: 4px;
     border: 0;
-    border-radius: 999px;
+    border-radius: 26px;
     background: var(--text);
   }
   .selector legend, .selector input {
@@ -74,7 +76,9 @@
   body:has(#show-idle:checked) #idle,
   body:has(#show-loading:checked) #loading,
   body:has(#show-result:checked) #result,
-  body:has(#show-error:checked) #error { display: block; }
+  body:has(#show-error:checked) #error,
+  body:has(#show-image-error:checked) #image-error,
+  body:has(#show-service-error:checked) #service-error { display: block; }
 
   /* Page of the application */
   .topbar {
@@ -141,6 +145,8 @@
     border-radius: 8px;
     background: var(--surface-soft);
   }
+  .file.invalid { border-color: var(--error); background: var(--error-soft); }
+  .file + .error { margin: -12px 0 18px; }
   .file-empty { color: var(--text-muted); }
   .file-name { font-weight: 600; }
 
@@ -179,6 +185,9 @@
   }
   .notice-title { margin-bottom: 2px; color: var(--primary); font-weight: 600; }
 
+  .notice.failed { border-color: var(--error); background: var(--error-soft); }
+  .notice.failed .notice-title { color: var(--error); }
+
   /* Result */
   .data { margin-bottom: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-soft); }
   .data-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; }
@@ -204,7 +213,9 @@
   <input type="radio" name="state" id="show-idle" checked><label for="show-idle">Idle</label>
   <input type="radio" name="state" id="show-loading"><label for="show-loading">Loading</label>
   <input type="radio" name="state" id="show-result"><label for="show-result">Result</label>
-  <input type="radio" name="state" id="show-error"><label for="show-error">Error</label>
+  <input type="radio" name="state" id="show-error"><label for="show-error">Email error</label>
+  <input type="radio" name="state" id="show-image-error"><label for="show-image-error">Image error</label>
+  <input type="radio" name="state" id="show-service-error"><label for="show-service-error">Service error</label>
 </fieldset>
 
 <section class="state" id="idle" aria-label="Idle">
@@ -302,6 +313,59 @@
 
     <button class="button wide" type="button">Extract data</button>
     <p class="hint" id="error-email-help">The email is not valid. Correct it and send again. Your image is still selected.</p>
+  </div>
+</section>
+
+<section class="state" id="image-error" aria-label="Image error">
+  <div class="topbar"><span>Digital onboarding</span><span class="tag">KYC</span></div>
+  <div class="card">
+    <span class="tag">Identity document</span>
+    <h1 class="title">Extract the data from your document</h1>
+    <p class="intro">Enter your email and choose an image of your document. The AI will read the visible data.</p>
+
+    <label class="label" for="image-error-email">Email</label>
+    <input class="input" id="image-error-email" type="email" value="maria.fernandez@correo.com" autocomplete="off" required aria-describedby="image-error-email-hint">
+    <p class="hint" id="image-error-email-hint">Required field</p>
+
+    <p class="label">Document image</p>
+    <div class="file invalid">
+      <div>
+        <p class="file-name">document.jpg</p>
+        <p class="hint">JPG or PNG, up to 4 MB</p>
+      </div>
+      <button class="button secondary" type="button" aria-describedby="image-error-message">Change image</button>
+    </div>
+    <p class="error" id="image-error-message" role="alert">Could not read the document. Upload a clearer image.</p>
+
+    <button class="button wide" type="button">Extract data</button>
+  </div>
+</section>
+
+<section class="state" id="service-error" aria-label="Service error">
+  <div class="topbar"><span>Digital onboarding</span><span class="tag">KYC</span></div>
+  <div class="card">
+    <span class="tag">Identity document</span>
+    <h1 class="title">Extract the data from your document</h1>
+    <p class="intro">Enter your email and choose an image of your document. The AI will read the visible data.</p>
+
+    <label class="label" for="service-error-email">Email</label>
+    <input class="input" id="service-error-email" type="email" value="maria.fernandez@correo.com" autocomplete="off" required aria-describedby="service-error-email-hint">
+    <p class="hint" id="service-error-email-hint">Required field</p>
+
+    <p class="label">Document image</p>
+    <div class="file">
+      <div>
+        <p class="file-name">document.jpg</p>
+        <p class="hint">JPG or PNG, up to 4 MB</p>
+      </div>
+      <button class="button secondary" type="button">Change image</button>
+    </div>
+
+    <button class="button wide" type="button">Extract data</button>
+    <div class="notice failed" role="alert">
+      <p class="notice-title">Document processing failed. Please try again later.</p>
+      <p class="hint">Your email and your image are still here.</p>
+    </div>
   </div>
 </section>
 
