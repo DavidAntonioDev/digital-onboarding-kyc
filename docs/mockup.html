@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup of the onboarding page</title>
+<style>
+  :root {
+    --page: #f1f5fa;
+    --surface: #ffffff;
+    --surface-soft: #f6f9fe;
+    --text: #132033;
+    --text-muted: #526176;
+    --border: #c3d2e2;
+    --control-border: #7489a1;
+    --primary: #075d93;
+    --primary-dark: #054a76;
+    --primary-soft: #e8f3fc;
+    --success: #1d5c40;
+    --success-soft: #e6f5ed;
+    --error: #a01c1c;
+    --error-soft: #fff3f1;
+    --disabled: #e3eaf2;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  /* Two rows: the application fills the screen, the selector never covers it */
+  body {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--page);
+    color: var(--text);
+    font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  /* Selector of the mockup, not part of the application */
+  .selector {
+    position: relative;
+    grid-row: 2;
+    justify-self: center;
+    display: flex;
+    margin: 8px 0 12px;
+    padding: 4px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--text);
+  }
+  .selector legend, .selector input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .selector label {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .selector input:checked + label { background: #ffffff; color: var(--text); }
+  .selector input:focus-visible + label { outline: 3px solid #7cc0ee; outline-offset: 2px; }
+
+  /* Only the selected state is visible */
+  .state { display: none; grid-row: 1; overflow: auto; padding-bottom: 12px; }
+  body:has(#show-idle:checked) #idle,
+  body:has(#show-loading:checked) #loading,
+  body:has(#show-result:checked) #result,
+  body:has(#show-error:checked) #error { display: block; }
+
+  /* Page of the application */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    background: var(--surface);
+    font-weight: 600;
+  }
+  .card {
+    width: min(520px, 100% - 24px);
+    margin: 36px auto 0;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .tag.success { background: var(--success-soft); color: var(--success); }
+
+  .title { margin: 8px 0 6px; font-size: 26px; line-height: 1.25; }
+  .intro { margin-bottom: 18px; color: var(--text-muted); }
+
+  /* Form */
+  .label { display: block; margin-bottom: 6px; font-weight: 600; }
+  .input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--control-border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+  }
+  .input::placeholder { color: var(--text-muted); opacity: 1; }
+  .input:disabled { background: var(--surface-soft); color: var(--text-muted); opacity: 1; }
+  .input[aria-invalid="true"] { border-color: var(--error); background: var(--error-soft); }
+
+  .hint { color: var(--text-muted); font-size: 13px; }
+  .error { color: var(--error); font-size: 13px; font-weight: 600; }
+  .input + .hint, .input + .error { margin: 6px 0 18px; }
+
+  .file {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 10px 12px;
+    border: 1px solid var(--control-border);
+    border-radius: 8px;
+    background: var(--surface-soft);
+  }
+  .file-empty { color: var(--text-muted); }
+  .file-name { font-weight: 600; }
+
+  .button {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    background: var(--primary);
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .button:hover { background: var(--primary-dark); }
+  .button.secondary { border-color: var(--control-border); background: var(--surface); color: var(--primary); }
+  .button.secondary:hover { background: var(--primary-soft); }
+  .button:disabled,
+  .button.secondary:disabled {
+    border-color: var(--border);
+    background: var(--disabled);
+    color: var(--text-muted);
+    cursor: not-allowed;
+  }
+  .button.wide { width: 100%; }
+  .button + .hint, .button + .notice { margin-top: 10px; }
+
+  .input:focus-visible, .button:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+  .notice, .confidence {
+    padding: 12px 14px;
+    border: 1px solid #b9d6ea;
+    border-radius: 8px;
+    background: var(--primary-soft);
+  }
+  .notice-title { margin-bottom: 2px; color: var(--primary); font-weight: 600; }
+
+  /* Result */
+  .data { margin-bottom: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-soft); }
+  .data-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; }
+  .data-row + .data-row { border-top: 1px solid var(--border); }
+  .data dt { color: var(--text-muted); }
+  .data dd { font-weight: 600; text-align: right; }
+
+  .confidence { margin-bottom: 18px; }
+  .confidence-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; font-weight: 600; }
+  .confidence-value { color: var(--primary); font-size: 24px; line-height: 1.25; }
+
+  @media (max-width: 480px) {
+    .topbar { padding: 12px 16px; }
+    .card { margin-top: 12px; padding: 16px; }
+    .title { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<fieldset class="selector">
+  <legend>State of the mockup</legend>
+  <input type="radio" name="state" id="show-idle" checked><label for="show-idle">Idle</label>
+  <input type="radio" name="state" id="show-loading"><label for="show-loading">Loading</label>
+  <input type="radio" name="state" id="show-result"><label for="show-result">Result</label>
+  <input type="radio" name="state" id="show-error"><label for="show-error">Error</label>
+</fieldset>
+
+<section class="state" id="idle" aria-label="Idle">
+  <div class="topbar"><span>Digital onboarding</span><span class="tag">KYC</span></div>
+  <div class="card">
+    <span class="tag">Identity document</span>
+    <h1 class="title">Extract the data from your document</h1>
+    <p class="intro">Enter your email and choose an image of your document. The AI will read the visible data.</p>
+
+    <label class="label" for="idle-email">Email</label>
+    <input class="input" id="idle-email" type="email" placeholder="name@example.com" autocomplete="off" required aria-describedby="idle-email-hint">
+    <p class="hint" id="idle-email-hint">Required field</p>
+
+    <p class="label">Document image</p>
+    <div class="file">
+      <div>
+        <p class="file-empty">No file selected</p>
+        <p class="hint">JPG or PNG, up to 4 MB</p>
+      </div>
+      <button class="button secondary" type="button">Choose image</button>
+    </div>
+
+    <button class="button wide" type="button">Extract data</button>
+  </div>
+</section>
+
+<section class="state" id="loading" aria-label="Loading">
+  <div class="topbar"><span>Digital onboarding</span><span class="tag">KYC</span></div>
+  <div class="card">
+    <span class="tag">Identity document</span>
+    <h1 class="title">Extract the data from your document</h1>
+    <p class="intro">Enter your email and choose an image of your document. The AI will read the visible data.</p>
+
+    <label class="label" for="loading-email">Email</label>
+    <input class="input" id="loading-email" type="email" value="maria.fernandez@correo.com" disabled aria-describedby="loading-email-hint">
+    <p class="hint" id="loading-email-hint">Required field</p>
+
+    <p class="label">Document image</p>
+    <div class="file">
+      <div>
+        <p class="file-name">document.jpg</p>
+        <p class="hint">JPG or PNG, up to 4 MB</p>
+      </div>
+      <button class="button secondary" type="button" disabled>Image chosen</button>
+    </div>
+
+    <button class="button wide" type="button" disabled>Extracting data…</button>
+    <div class="notice" role="status">
+      <p class="notice-title">We are reading your document</p>
+      <p class="hint">This can take a few seconds. You do not need to send it again.</p>
+    </div>
+  </div>
+</section>
+
+<section class="state" id="result" aria-label="Result">
+  <div class="topbar"><span>Digital onboarding</span><span class="tag">KYC</span></div>
+  <div class="card">
+    <span class="tag success">Identity document</span>
+    <h1 class="title">Extraction completed</h1>
+    <p class="intro">Check that the data matches your document.</p>
+
+    <dl class="data">
+      <div class="data-row"><dt>Full name</dt><dd>María Fernández Torres</dd></div>
+      <div class="data-row"><dt>Document number</dt><dd>70154892</dd></div>
+    </dl>
+
+    <div class="confidence">
+      <p class="confidence-row"><span>Extraction confidence</span><span class="confidence-value">98.2%</span></p>
+      <p class="hint">It is an estimate of the image reading, not an identity verification.</p>
+    </div>
+
+    <button class="button wide" type="button">Process another image</button>
+  </div>
+</section>
+
+<section class="state" id="error" aria-label="Error">
+  <div class="topbar"><span>Digital onboarding</span><span class="tag">KYC</span></div>
+  <div class="card">
+    <span class="tag">Identity document</span>
+    <h1 class="title">Extract the data from your document</h1>
+    <p class="intro">Enter your email and choose an image of your document. The AI will read the visible data.</p>
+
+    <label class="label" for="error-email">Email</label>
+    <input class="input" id="error-email" type="email" value="maria.fernandez@" autocomplete="off" required aria-invalid="true" aria-describedby="error-email-message error-email-help">
+    <p class="error" id="error-email-message" role="alert">Write a valid email, for example name@example.com.</p>
+
+    <p class="label">Document image</p>
+    <div class="file">
+      <div>
+        <p class="file-name">document.jpg</p>
+        <p class="hint">JPG or PNG, up to 4 MB</p>
+      </div>
+      <button class="button secondary" type="button">Change image</button>
+    </div>
+
+    <button class="button wide" type="button">Extract data</button>
+    <p class="hint" id="error-email-help">The email is not valid. Correct it and send again. Your image is still selected.</p>
+  </div>
+</section>
+
+</body>
+</html>
