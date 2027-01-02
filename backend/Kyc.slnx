@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Kyc.Api/Kyc.Api.csproj" />
+  <Project Path="Kyc.Core/Kyc.Core.csproj" />
+  <Project Path="Kyc.Tests/Kyc.Tests.csproj" />
+</Solution>
